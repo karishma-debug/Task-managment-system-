@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Animated Task Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- LOGIN PAGE -->
+<div id="authPage" class="auth-container">
+  <div class="glass-card">
+    <h2>TaskFlow Pro</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+<!-- MAIN APP -->
+<div id="app" style="display:none;">
+
+  <nav>
+    <h1>TaskFlow Pro</h1>
+    <div>
+      <button onclick="showDashboard()">Dashboard</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </nav>
+  <!-- Task Input -->
+  <div class="task-input glass-card">
+    <input type="text" id="taskTitle" placeholder="Task Title">
+    <select id="taskCategory">
+      <option>Work</option>
+      <option>Study</option>
+      <option>Personal</option>
+    </select>
+    <input type="date" id="taskDate">
+    <button onclick="addTask()">Add Task</button>
+  </div>
+  <!-- Kanban Board -->
+  <div class="kanban">
+    <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)" data-status="todo">
+      <h3>To Do</h3>
+      <div class="task-list" id="todo"></div>
+    </div>
+
+    <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)" data-status="progress">
+      <h3>In Progress</h3>
+      <div class="task-list" id="progress"></div>
+    </div>
+
+    <div class="column" ondrop="drop(event)" ondragover="allowDrop(event)" data-status="done">
+      <h3>Done</h3>
+      <div class="task-list" id="done"></div>
+    </div>
+  </div>
+  <!-- Dashboard -->
+  <div id="dashboard" class="dashboard hidden glass-card">
+    <h2>Analytics</h2>
+    <p>Total Tasks: <span id="totalTasks">0</span></p>
+    <p>Completed: <span id="completedTasks">0</span></p>
+    <div class="progress-circle">
+      <span id="percent">0%</span>
+    </div>
+  </div>
+
+</div>
+
+
+    <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+
+    <div class="container">
+      <h1>Task Manager</h1>
+
+      <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Enter your task..." />
+        <button onclick="addTask()">Add</button>
+      </div>
+
+      <ul id="taskList"></ul>
+
+      <div class="progress-container">
+        <p>Progress: <span id="percent">0%</span></p>
+        <div class="progress-bg">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
